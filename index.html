@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>audota.club — mural de adoção</title>
+<meta name="description" content="Um mural de cachorros esperando um sofá, uma coleira e um nome pra chamar de seu." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐾</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f1e6;
+    --paper:#fffaf1;
+    --ink:#2a241c;
+    --terracotta:#d97a54;
+    --olive:#4c5a3e;
+    --mustard:#e0a63a;
+    --line: rgba(42,36,28,.14);
+    --tape: rgba(224,166,58,.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.5;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(42,36,28,.06) 1px, transparent 0);
+    background-size: 22px 22px;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  /* top bar */
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:22px 0;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.3rem;
+    letter-spacing:.5px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{
+    width:10px; height:10px; border-radius:50%;
+    background:var(--terracotta);
+    display:inline-block;
+  }
+  .ig-link{
+    font-size:.92rem;
+    text-decoration:none;
+    border:1.5px solid var(--ink);
+    padding:8px 16px;
+    border-radius:999px;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+    white-space:nowrap;
+  }
+  .ig-link:hover{ background:var(--ink); color:var(--paper); transform:translateY(-2px); }
+
+  /* intro — editorial, not "hero" */
+  .intro{
+    padding:40px 0 60px;
+    display:grid;
+    grid-template-columns: 1.3fr .9fr;
+    gap:48px;
+    align-items:end;
+  }
+  .intro h1{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-style:italic;
+    font-size:clamp(2.1rem, 5vw, 3.4rem);
+    line-height:1.12;
+    margin:0 0 18px;
+  }
+  .intro h1 em{
+    font-style:normal;
+    font-weight:600;
+    color:var(--terracotta);
+  }
+  .intro p{
+    font-size:1.05rem;
+    max-width:46ch;
+    color:#463c2c;
+  }
+  .intro .note{
+    font-family:'Caveat', cursive;
+    font-size:1.5rem;
+    color:var(--olive);
+    transform:rotate(-2deg);
+    margin-top:10px;
+  }
+  .kpis{
+    display:flex; gap:28px; flex-wrap:wrap;
+    border-top:1.5px dashed var(--line);
+    padding-top:18px;
+  }
+  .kpi b{ display:block; font-family:'Fraunces',serif; font-size:1.8rem; }
+  .kpi span{ font-size:.85rem; color:#6b6152; }
+
+  /* section labels */
+  .section-label{
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    color:var(--olive);
+    font-weight:700;
+    margin:0 0 6px;
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.9rem;
+    margin:0 0 28px;
+  }
+
+  /* filters, feel like tags you'd click on a corkboard, not a SaaS filter bar */
+  .filters{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-bottom:34px;
+  }
+  .filters button{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:.88rem;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--paper);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .filters button:hover{ border-color:var(--ink); }
+  .filters button.active{
+    background:var(--olive);
+    border-color:var(--olive);
+    color:var(--paper);
+  }
+
+  /* mural grid — polaroid cards, slight rotation, not uniform SaaS cards */
+  .mural{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap:34px 26px;
+    padding-bottom:20px;
+  }
+  .card{
+    background:var(--paper);
+    padding:14px 14px 18px;
+    border-radius:4px;
+    box-shadow: 0 10px 24px -14px rgba(42,36,28,.35), 0 1px 0 rgba(42,36,28,.06);
+    position:relative;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .card:nth-child(odd){ transform: rotate(-1.6deg); }
+  .card:nth-child(even){ transform: rotate(1.4deg); }
+  .card:nth-child(3n){ transform: rotate(-0.6deg); }
+  .card:hover{ transform: rotate(0deg) translateY(-4px); box-shadow: 0 18px 30px -14px rgba(42,36,28,.4); z-index:2; }
+  .card::before{
+    content:"";
+    position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(-4deg);
+    width:46px; height:16px;
+    background:var(--tape);
+    border:1px solid rgba(224,166,58,.5);
+  }
+  .card .photo{
+    aspect-ratio:1/1;
+    border-radius:2px;
+    margin-bottom:12px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .card .photo svg{ width:70%; height:70%; }
+  .card h3{
+    font-family:'Fraunces', serif;
+    font-size:1.3rem;
+    margin:0 0 2px;
+  }
+  .card .meta{
+    font-size:.82rem;
+    color:#6b6152;
+    margin-bottom:8px;
+  }
+  .card .caption{
+    font-size:.9rem;
+    color:#463c2c;
+    margin-bottom:12px;
+    min-height:44px;
+  }
+  .tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .tags span{
+    font-size:.72rem;
+    padding:3px 9px;
+    border-radius:999px;
+    background:rgba(76,90,62,.1);
+    color:var(--olive);
+    font-weight:600;
+  }
+  .card a.cta{
+    display:inline-block;
+    font-size:.85rem;
+    font-weight:600;
+    text-decoration:none;
+    padding:9px 14px;
+    border-radius:999px;
+    background:var(--terracotta);
+    color:var(--paper);
+    width:100%;
+    text-align:center;
+  }
+  .card a.cta:hover{ background:var(--ink); }
+
+  /* "como funciona" — written like a note, not icon-feature-grid */
+  .how{
+    padding:70px 0;
+    border-top:1.5px dashed var(--line);
+  }
+  .steps{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:30px;
+    counter-reset: step;
+  }
+  .step{ position:relative; padding-left:6px; }
+  .step::before{
+    counter-increment: step;
+    content: counter(step);
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:2.6rem;
+    color:var(--mustard);
+    display:block;
+    line-height:1;
+    margin-bottom:8px;
+  }
+  .step h4{ margin:0 0 6px; font-size:1.05rem; }
+  .step p{ margin:0; font-size:.92rem; color:#5c5343; }
+
+  /* closing */
+  .closing{
+    padding:60px 0 90px;
+    text-align:center;
+  }
+  .closing h2{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:400;
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    max-width:20ch;
+    margin:0 auto 26px;
+  }
+  .closing .ig-link{ font-size:1rem; padding:14px 30px; }
+
+  footer{
+    border-top:1.5px dashed var(--line);
+    padding:26px 0 40px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:.82rem;
+    color:#6b6152;
+  }
+
+  @media (max-width: 760px){
+    .intro{ grid-template-columns:1fr; gap:26px; }
+    .steps{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> audota<span style="color:var(--terracotta)">.club</span></div>
+    <a class="ig-link" href="https://www.instagram.com/audota.club" target="_blank" rel="noopener">seguir no Instagram ↗</a>
+  </header>
+
+  <section class="intro">
+    <div>
+      <h1>Antes de ser <em>adotável</em>,<br>cada um daqui já foi <em>amado</em>.</h1>
+      <p>Isso aqui não é bem uma vitrine. É um mural — do jeito que a gente colaria fotos e bilhetinhos numa cortiça. Cada cachorro que passa pelo audota.club ganha um espaço aqui até encontrar o sofá certo.</p>
+      <p class="note">rola pra conhecer quem tá esperando ✌️</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>+40</b><span>já adotados</span></div>
+      <div class="kpi"><b>7</b><span>no mural agora</span></div>
+      <div class="kpi"><b>0</b><span>gaiola pra sempre</span></div>
+    </div>
+  </section>
+
+  <section id="mural">
+    <p class="section-label">o mural</p>
+    <h2 class="section-title">Quem tá esperando essa semana</h2>
+
+    <div class="filters" id="filters">
+      <button data-filter="all" class="active">todos</button>
+      <button data-filter="pequeno">porte pequeno</button>
+      <button data-filter="medio">porte médio</button>
+      <button data-filter="grande">porte grande</button>
+      <button data-filter="filhote">filhote</button>
+      <button data-filter="idoso">sênior</button>
+    </div>
+
+    <div class="mural" id="mural-grid"><!-- cards injetados via JS --></div>
+  </section>
+
+  <section class="how">
+    <p class="section-label">como funciona</p>
+    <h2 class="section-title">Sem burocracia, com responsabilidade</h2>
+    <div class="steps">
+      <div class="step">
+        <h4>Você se apaixona por alguém do mural</h4>
+        <p>Manda mensagem no Instagram citando o nome dele. Simples assim, sem formulário de dez páginas.</p>
+      </div>
+      <div class="step">
+        <h4>A gente conversa um pouco</h4>
+        <p>Perguntamos sobre sua rotina e espaço em casa — não pra te reprovar, mas pra achar o match certo.</p>
+      </div>
+      <div class="step">
+        <h4>Marca a visita e leva pra casa</h4>
+        <p>Se rolar clique, é só combinar a entrega. Depois disso, é vida nova pros dois lados.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>Não achou o seu aqui? O mural muda toda semana.</h2>
+    <a class="ig-link" href="https://www.instagram.com/audota.club" target="_blank" rel="noopener">ver as novidades no Instagram ↗</a>
+  </section>
+
+  <footer>
+    <span>audota.club — feito com fuça e coleira 🐾</span>
+    <span>contato só pelo <a href="https://www.instagram.com/audota.club" target="_blank" rel="noopener">@audota.club</a></span>
+  </footer>
+</div>
+
+<script>
+  // Ilustrações genéricas em SVG (sem fotos reais) — troque cada `photo` por uma <img> de foto real quando publicar.
+  const palettes = ['#e8b26a','#c98a63','#8a9a6f','#d97a54','#b3763f','#9fae83','#dba24e'];
+
+  function dogSVG(color){
+    return `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" fill="${color}22"/>
+      <ellipse cx="50" cy="58" rx="26" ry="22" fill="${color}"/>
+      <ellipse cx="34" cy="34" rx="10" ry="16" fill="${color}" transform="rotate(-20 34 34)"/>
+      <ellipse cx="66" cy="34" rx="10" ry="16" fill="${color}" transform="rotate(20 66 34)"/>
+      <circle cx="41" cy="52" r="3.2" fill="#2a241c"/>
+      <circle cx="59" cy="52" r="3.2" fill="#2a241c"/>
+      <ellipse cx="50" cy="64" rx="5" ry="3.6" fill="#2a241c"/>
+      <path d="M43 70 Q50 76 57 70" stroke="#2a241c" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  const dogs = [
+    { name:"Toco", idade:"1 ano", porte:"medio", tags:["brincalhão","late pouco"], nota:"Adora bola e faz de qualquer visita uma festa." },
+    { name:"Mel", idade:"6 meses", porte:"pequeno filhote", tags:["filhote","curiosa"], nota:"Ainda aprendendo o mundo, já sabe pedir colo." },
+    { name:"Bento", idade:"9 anos", porte:"grande idoso", tags:["sênior","calmo"], nota:"Procura um sofá quieto e caminhadas devagar." },
+    { name:"Piper", idade:"2 anos", porte:"pequeno", tags:["dócil","bom com crianças"], nota:"Segue a pessoa dona da casa igual sombra." },
+    { name:"Zeca", idade:"3 anos", porte:"grande", tags:["protetor","brincalhão"], nota:"Grandão de coração mole, ama água." },
+    { name:"Cacau", idade:"4 meses", porte:"pequeno filhote", tags:["filhote","elétrico"], nota:"Pilha não inclusa — ele já vem com energia própria." },
+    { name:"Duda", idade:"7 anos", porte:"medio idoso", tags:["sênior","tranquila"], nota:"Trocaria qualquer brincadeira por um cochilo no colo." },
+  ];
+
+  const grid = document.getElementById('mural-grid');
+
+  function render(list){
+    grid.innerHTML = list.map((d,i) => `
+      <article class="card" data-porte="${d.porte}">
+        <div class="photo">${dogSVG(palettes[i % palettes.length])}</div>
+        <h3>${d.name}</h3>
+        <div class="meta">${d.idade}</div>
+        <p class="caption">${d.nota}</p>
+        <div class="tags">${d.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        <a class="cta" href="https://www.instagram.com/audota.club" target="_blank" rel="noopener">quero adotar ${d.name.split(' ')[0]}</a>
+      </article>
+    `).join('');
+  }
+
+  render(dogs);
+
+  document.getElementById('filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    render(f === 'all' ? dogs : dogs.filter(d => d.porte.includes(f)));
+  });
+</script>
+
+</body>
+</html>
